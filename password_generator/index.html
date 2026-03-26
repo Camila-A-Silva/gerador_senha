@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO - Search Engine Optimization -->
+    <meta name="keyworrds" content="geradorde senhas">
+
+    <!-- Arquivo com estilo css -->
+    <link rel="stylesheet" href="./assets/style/app-pwd-styles.css">
+
+    <!-- Atributo defer que espera o código HTML carregar -->
+    <script src="./assets/js/app-pwd-login.js" defer></script>
+
+    <title>Gerador de Senhas - SENAI-SP</title>
+</head>
+<body>
+
+    <!-- Conteiner principal que envlve toda a aplicação do APP gerador de senha -->
+     <main class="app-pwd">
+
+        <!-- Cabeçalho dinâmico que exibe data/hora atual e mensagem de boas-vindas -->
+         <header class="app-pwd__header">
+
+            <!-- Vai exibir a data e a hora -->
+            <span class="app-pwd__datetime"></span>
+
+            <!-- Vai exiber bom dia/boa teder/boa noite -->
+            <span class="app-pwd__welcome"></span>
+
+         </header>
+
+         <!-- Seção principal que contém todos os elementos interativos de APP gerador de senhas -->
+          <section class="app-pwd__main">
+            <!-- Logo do gerador de senhas -->
+            <img class="app-pwd__logo" src="./assets/img/logo-senai-sp.png" alt="Logo SENAI SP" >
+
+            <!-- Conteiner de entrada que agrupa o controle deslizante e opções de senha -->
+            <div class="app-pwd__input">
+
+                <!-- Exibiçaõ do tamanho selecionado da senha -->
+                 <span class="app-pwd__text">Gerador de Senhas: <span class="app-pwd__size"></span> caracteres </span> 
+
+                <!-- Controle deslizante para selecionar o tamanho da senha -->
+                <input class="app-pwd__slider" type="range" min="8" max="16" value="8"/>
+
+                <!-- Grupo de opções para personalização da senha -->
+                <div class="app-pwd__options">
+
+                    <!-- Opção para incluir letras maiúsculas -->
+                    <label class="app-pwd__option" name="uppercase-label">
+                        <input type="checkbox" class="app-pwd_checkboxb uppercase-check" name="uppercase" checked />
+                        Letras maiúsulas (A-Z)
+                    </label>
+
+                    <!-- Opção para incluir letras manúsculas -->
+                    <label class="app-pwd__option" name="lowarcase-label">
+                        <input type="checkbox" class="app-pwd_checkbox lowarcase-check" name="lowarcase" checked />
+                        Letras maiúsulas (a-z)
+                    </label>
+
+                    <!-- Opção para incluir números -->
+                    <label class="app-pwd__option" name="numbers-label">
+                        <input type="checkbox" class="app-pwd_checkbox numbers-check" name="numbers" checked />
+                        Números (0-9)
+                    </label>
+
+                    <!-- Opção para incluir caracteres especiais -->
+                    <label class="app-pwd__option" name="special-label">
+                        <input type="checkbox" class="app-pwd_checkbox special-check" name="special" checked />
+                        Caracteres especiais (!@#$%&*)
+                    </label>
+
+                </div>
+                
+                <!-- Container para os botões -->
+                <div class="app-pwd__button-container">
+                    <button class="app-pwd__button">Gerar Nova Senha</button>
+                    <button class="app-pwd__button app_pwd__button--clear">Limpar</button>
+                </div>
+
+
+            </div>
+
+            <!-- Conteiner que exibe a senha gerada e permite cópia -->
+            <div class="app-pwd__result hide">
+
+                <span class="app-pwd__title">Sua nova senha foi gerada!</span>
+                <span class="app-pwd__output"></span>
+                <span class="app-pwd__tooltip">Clique na senha para copiar. 👆</span>
+
+            </div>
+
+            <!-- Conteiner que mantém o hintórico das últimas senhas geradas -->
+             <div class="app-pwd__history">
+
+                <h2 class="app-pwd__history-title">Últimas senhas geradas:</h2>
+                <ul class="app-pwd__history-list"></ul>
+
+             </div>
+
+          </section>
+
+     </main>
+    
+</body>
+</html>
