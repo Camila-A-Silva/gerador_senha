@@ -60,3 +60,16 @@ function atualizarPainel() {
     elDataCompleta.textContent = dataFormatada;
 }
 
+// 5. Inicialização
+aplicarEstilos(document.body, temas.corpo);
+aplicarEstilos(elBoasVindas, temas.boasVindas);
+aplicarEstilos(elRelogio, temas.relogio);
+aplicarEstilos(elDataCompleta, temas.dataInfo);
+
+// Adicionando ao DOM 
+document.body.append(elBoasVindas, elRelogio, elDataCompleta);
+
+// Rodar
+// setInterval = serve para executar uma função ou trecho de código repetidamente, em intervalos de tempo fixos (milissegundos)
+setInterval(atualizarPainel, 1000);
+atualizarPainel();
